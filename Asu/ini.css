@@ -1,0 +1,8 @@
+@import url("https://fonts.googleapis.com/css2?family=Lemon&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Lemon&family=Lily+Script+One&family=Lobster&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Lemon&family=Lily+Script+One&family=Lobster&display=swap");
+@import "tailwindcss";
+
+@theme{--font-Lemon: 'Lemon', serif;}
+@theme{--font-Lobster: 'Lobster', serif;}
+@theme{--font-Inter: 'Inter', serif;}

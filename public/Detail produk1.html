@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detail Produk</title>
+    <link rel="stylesheet" href="../dist/output.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel='stylesheet' href='https://cdn-uicons.flaticon.com/3.0.0/uicons-solid-rounded/css/uicons-solid-rounded.css'>
+</head>
+<body class="bg-gray-100">
+    <nav class="bg-gray-400 p-5 sm:p-10 text-3xl sm:text-3xl flex">
+    <a href="index.html"><h1 class="pr-5 sm:pr-20 font-bold">E-COM</h1></a>
+    <div class="text-xl sm:text-2xl flex items-center relative">
+        <span class="absolute inset-y-0 left-0 flex items-center pl-3">
+            <i class="fa fa-search"></i>
+        </span>
+        <input class="w-auto h-8 sm:h-10 bg-blue-100 shadow-xl rounded-full hover:bg-gray-300 hover:transition-all duration-300 text-center focus:border-transparent focus:outline-blue-300"
+        type="text" id="search" placeholder="Pencarian" required>
+        <div class="pl-10 sm:pl-150 space-x-2 sm:space-x-10 flex items-center relative text-2xl sm:text-3xl">
+            <span class="absolute right-0 flex items-center">
+            <a href="Keranjang.html"><i class="fi fi-sr-shopping-cart"></i></a>
+            </span>
+            <div class="flex items-center">
+                <img src="gambar/woman.png" alt="profile" class="w-10 h-10 sm:w-15 sm:h-15 absolute flex items-center">
+        </div>
+    </div>
+    </nav>
+    
+    <div class="container" id="detail-produk">
+
+    </div>
+    <div class="flex space-x-5">
+    <button id="anu" class="bg-gray-400 w-30 h-10 text-center flex ml-50 items-center justify-center mt-10 rounded-full">
+        Keranjang
+    </button>
+    <a href="HomePage.html">
+        <button id="checkout" class="bg-gray-400 w-30 h-10 text-center flex items-center justify-center mt-10 rounded-full">
+            Checkout
+        </button>
+    </a>
+</div>
+<script>
+if (!localStorage.getItem("Login")) {
+    alert("Apakah kamu sudah login?");
+    window.location.href = "Regiser.html";
+}
+</script>
+<script src="script1.js"></script>
+</body>
+</html>

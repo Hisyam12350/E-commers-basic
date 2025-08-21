@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile</title>
+    <link rel="stylesheet" href="../dist/output.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel='stylesheet' href='https://cdn-uicons.flaticon.com/3.0.0/uicons-solid-rounded/css/uicons-solid-rounded.css'>
+</head>
+<body>
+    <nav class="bg-gray-400 p-5 sm:p-10 text-3xl sm:text-3xl flex">
+    <a href="HomePage.html"><h1 class="pr-5 sm:pr-20 font-bold">E-COM</h1></a>
+    <div class="text-xl sm:text-2xl flex items-center relative">
+        <span class="absolute inset-y-0 left-0 flex items-center pl-3">
+            <i class="fa fa-search"></i>
+        </span>
+        <input class="w-auto h-8 sm:h-10 bg-blue-100 shadow-xl rounded-full hover:bg-gray-300 hover:transition-all duration-300 text-center focus:border-transparent focus:outline-blue-300"
+        type="text" id="search" placeholder="Pencarian" required>
+        <div class="pl-10 sm:pl-150 space-x-2 sm:space-x-10 flex items-center relative text-2xl sm:text-3xl">
+            <span class="absolute right-0 flex items-center">
+            <a href="Keranjang.html" class="relative">
+                <i class="fi fi-sr-shopping-cart"></i>
+                <span id="cart-badge" class="absolute -top-2 -right-2 bg-red-500 text-white text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center" style="display:none;">0</span>
+            </a>
+            </span>
+            <div class="flex items-center">
+                
+        </div>
+    </div>
+    </nav>
+
+    <div class="mb-30">
+        <h1 class="text-3xl sm:text-4xl font-bold text-center mt-10">Profile</h1>
+        <div class="max-w-md mx-auto bg-gray-300 p-5 sm:p-10 rounded-lg shadow-lg mt-10">
+            <div class="flex flex-col items-center mb-5">
+                <img src="gambar/woman.png" alt="Profile" class="w-28 h-28 rounded-full border-4 border-blue-300 shadow-lg mb-4">
+                <h2 class="text-2xl font-bold mb-1">Hisyam Alif</h2>
+                <p class="text-gray-700 mb-2">hisyam@gmail.com</p>
+                <p class="text-gray-700 mb-2">Siswa Informatika</p>
+            </div>
+            <div class="mt-6">
+                <h3 class=" text-xl font-semibold mb-2">Biodata</h3>
+                <ul class="space-y-2 text-gray-800">
+                    <li><span class="font-bold">Username:</span> Hisyam12</li>
+                    <li><span class="font-bold">No HP:</span> 0812-3456-7890</li>
+                </ul>
+            </div>
+            <a href="LandingPage.html"><button class="mt-4 px-6 py-2 bg-blue-100 rounded-full hover:bg-gray-300 transition-all duration-300 font-bold text-lg" onclick="alert('Logout Berhasil')">Logout</button></a>
+        </div>
+    </div>
+    <script>
+function updateCartBadge() {
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    let total = 0;
+    cart.forEach(item => {
+        total += item.jumlah || 1;
+    });
+    const badge = document.getElementById("cart-badge");
+    if (total > 0) {
+        badge.textContent = total;
+        badge.style.display = "flex";
+    } else {
+        badge.style.display = "none";
+    }
+}
+
+// Panggil saat halaman dimuat
+document.addEventListener("DOMContentLoaded", updateCartBadge);
+// Jika ada aksi menambah/mengurangi produk, panggil juga updateCartBadge()
+</script>
+</body>
+</html>

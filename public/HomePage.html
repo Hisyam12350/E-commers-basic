@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ecommers</title>
+    <link rel="stylesheet" href="../dist/output.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel='stylesheet' href='https://cdn-uicons.flaticon.com/3.0.0/uicons-brands/css/uicons-brands.css'>
+    <link rel='stylesheet' href='https://cdn-uicons.flaticon.com/3.0.0/uicons-solid-rounded/css/uicons-solid-rounded.css'>
+</head>
+<body class="bg-gray-100">
+
+    <nav class="bg-gray-400 p-5 sm:p-10 text-2xl sm:text-3xl flex">
+    <h1 class="pr-5 sm:pr-20 font-bold">E-COM</h1>
+    <div class="text-xl sm:text-2xl flex items-center relative">
+        <span class="absolute inset-y-0 left-0 flex items-center pl-3">
+            <i class="fa fa-search"></i>
+        </span>
+        <input class="w-auto h-8 sm:h-10 bg-blue-100 shadow-xl rounded-full hover:bg-gray-300 hover:transition-all duration-300 text-center focus:border-transparent focus:outline-blue-300"
+        type="text" id="search" placeholder="Pencarian" required>
+        <div class="pl-10 sm:pl-150 space-x-2 sm:space-x-10 flex items-center relative text-2xl sm:text-3xl">
+            <span class="absolute right-0 flex items-center">
+            <a href="Keranjang.html" class="relative">
+    <i class="fi fi-sr-shopping-cart"></i>
+    <span id="cart-badge" class="absolute -top-2 -right-2 bg-red-500 text-white text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center" style="display:none;">0</span>
+</a>
+            </span>
+            <a href="Profile.html"><div class="flex items-center">
+                <img src="gambar/woman.png" alt="profile" class="w-10 h-10 sm:w-15 sm:h-15 absolute flex items-center">
+            </div></a>
+        </div>
+     
+    </div>
+    </nav>
+
+    <div class="bg-gray-400 w-100 sm:w-200 h-40 flex items-center mt-10 mx-auto space-x-15 px-auto sm:px-50 relative rounded-full">
+        <h1 class="text-xl sm:text-2xl font-extrabold text-center sm:text-center">Ayo Belanja Insya Allah Aman dan terpercaya</h1>
+        <img class="w-auto h-30 rounded-3xl flex justify-end" src="gambar/image.png" alt="ayo belanja">
+    </div>
+    
+    <div id="data" class="inline grid-cols-4 gap-5 p-5 sm:grid">
+        
+    </div>
+    <script src="script copy.js"></script>
+
+    <footer class="bg-gray-400 w-full h-auto pt-8">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row md:justify-between md:items-start gap-8 px-6">
+            
+            <div class="flex flex-col md:flex-row items-center gap-8">
+                <div class="bg-blue-300 rounded-2xl shadow-lg w-60 h-40 flex justify-center items-center"><h1 class="text-2xl sm:text-5xl font-bold">E-COM</h1></div>
+                <div class="flex flex-col gap-4 mt-4 md:mt-0 ">
+                    <a href="#" class="flex items-center gap-2 text-2xl text-pink-600"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="flex items-center gap-2 text-2xl text-blue-600"><i class="fab fa-facebook"></i></a>
+                    <a href="#" class="flex items-center gap-2 text-2xl text-red-600"><i class="fab fa-youtube"></i></a>
+                    <a href="#" class="flex items-center gap-2 text-2xl text-sky-400"><i class="fab fa-twitter"></i></a>
+                 </div>
+            </div>
+            <div class="flex-1 flex flex-col md:flex-row justify-center gap-12 mt-8 md:mt-0">
+                <div>
+                    <ul class="space-y-2 text-base">
+                        <li><a href="#" class="hover:underline">About Us</a></li>
+                        <li><a href="#" class="hover:underline">Privacy policy</a></li>
+                        <li><a href="#" class="hover:underline">Terms & Conditions</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div>
+        <ul class="space-y-2 text-base">
+          <li><a href="#" class="hover:underline">Contact Us</a></li>
+          <li><a href="#" class="hover:underline">FAQ</a></li>
+          <li class="mt-4">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg" alt="Google Play" class="h-10 mb-2">
+            <img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="App Store" class="h-10">
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <!-- Copyright -->
+    <div class="w-full mt-8">
+        <div class="bg-gray-800 rounded-t-full h-8 flex items-end justify-center">
+            <span class="text-center w-full text-sm text-white pb-1">Hisyam Alif © 2025</span>
+        </div>
+    </div>
+    </footer>
+    <script>
+function updateCartBadge() {
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    let total = 0;
+    cart.forEach(item => {
+        total += item.jumlah || 1;
+    });
+    const badge = document.getElementById("cart-badge");
+    if (total > 0) {
+        badge.textContent = total;
+        badge.style.display = "flex";
+    } else {
+        badge.style.display = "none";
+    }
+}
+
+// Panggil saat halaman dimuat
+document.addEventListener("DOMContentLoaded", updateCartBadge);
+// Jika ada aksi menambah/mengurangi produk, panggil juga updateCartBadge()
+</script>
+</body>
+<!-- <script>
+    async function getDataProduct() {
+        let res = await fetch("https://fakestoreapi.com/products")
+
+        let data = await res.json()
+        let output = document.getElementById("data")
+
+        data.forEach(element => {
+            let card =`
+            <div class"w-full h-60 bg-light-gray rounded-2xl shadow-lg/50 hover:bg-gray-300 hover:transition-all duration-300">
+                <p class="text-center mt-4 font-sans font-bold text-lg">${element.title}</p>
+                <img class"h-10" src=${element.image}>
+                <p class="text-center ml-12 mt-4 font-sans font-medium text-2 w-50">RP${element.price}</p>
+            </div>`
+                   
+            const append = document.createElement('div')
+            //document.getElementById("data").innerHTML += formattedstring
+            append.innerHTML = card
+            output.appendChild(append)
+            
+        });
+    }
+    getDataProduct();
+</script> -->
+</html>
